@@ -4444,7 +4444,7 @@ window.EVENTS_DATA = {
       "freq": "weekly",
       "interval": 1,
       "startDate": "2026-08-04",
-      "endDate": null,
+      "endDate": "2026-10-30",
       "byDay": [
         "tue"
       ]
@@ -4888,45 +4888,6 @@ window.EVENTS_DATA = {
       "EN": "https://www.moustiers.fr/en/fiche/festival-de-loutdoor-et-de-la-rando-3/",
       "DE": "https://www.moustiers.fr/de/fiche/festival-de-loutdoor-et-de-la-rando-2/"
     }
-  },
-  {
-    "id": "evt-clique-salloise-activites",
-    "cat": "sport",
-    "place": "Les Salles-sur-Verdon",
-    "time": {
-      "FR": "Selon activité (voir détails)",
-      "EN": "Varies by activity (see details)",
-      "DE": "Je nach Aktivität (siehe Details)",
-      "NL": "Afhankelijk van de activiteit (zie details)"
-    },
-    "title": {
-      "FR": "Activités de la Clique Salloise",
-      "EN": "Clique Salloise activities",
-      "DE": "Aktivitäten der Clique Salloise",
-      "NL": "Activiteiten van de Clique Salloise"
-    },
-    "details": {
-      "FR": "Association locale : pelote (mar./jeu./ven.), gym et atelier musique le lundi, chant le vendredi. Moment convivial pour se rencontrer, discuter et créer ensemble. Réservé aux adhérents.",
-      "EN": "Local association: pelota (Tue/Thu/Fri), gym and music workshop on Mondays, singing on Fridays. A friendly gathering to meet, chat and create together. Members only.",
-      "DE": "Lokaler Verein: Pelota (Di./Do./Fr.), Gymnastik und Musikworkshop montags, Gesang freitags. Geselliges Treffen zum Austausch und gemeinsamen Gestalten. Nur für Mitglieder.",
-      "NL": "Lokale vereniging: pelota (di/do/vr), gym en muziekworkshop op maandag, zang op vrijdag. Gezellig samenzijn om te ontmoeten, praten en samen te creëren. Alleen voor leden."
-    },
-    "favorite": false,
-    "rating": 1,
-    "recurrence": {
-      "freq": "weekly",
-      "interval": 1,
-      "startDate": "2026-09-15",
-      "endDate": "2026-12-31",
-      "byDay": [
-        "tue",
-        "thu",
-        "fri"
-      ]
-    },
-    "logement": "both",
-    "img": "https://www.tourinprovence.fr/synchACVS/ressources/images/APIDAE/maxi/22990_2_1.jpg",
-    "url": "https://www.lacs-gorges-verdon.fr/sortir/agenda/22990-activites-de-la-clique-salloise.html"
   },
   {
     "id": "evt-reunion-decorations-noel-salles",
@@ -5476,6 +5437,120 @@ window.EVENTS_DATA = {
     "date": "2026-10-22",
     "img": "https://la-provence-verte.net/amusez-vous/photos/3_max.jpg",
     "url": "https://la-provence-verte.net/amusez-vous/amusezvous-location-canoe-basses-gorges-du-verdon_3.html"
+  },
+  {
+    "id": "rec-decembre-moustiers-1",
+    "cat": "marche",
+    "place": "Moustiers-Sainte-Marie",
+    "time": {
+      "FR": "10h–12h30 et 13h30–17h30",
+      "EN": "10 AM–12:30 PM and 1:30–5:30 PM",
+      "DE": "10:00–12:30 und 13:30–17:30",
+      "NL": "10:00–12:30 en 13:30–17:30"
+    },
+    "title": {
+      "FR": "« Décembre à Moustiers » : marché de Noël couvert",
+      "EN": "“December in Moustiers”: indoor Christmas market",
+      "DE": "„Dezember in Moustiers“: überdachter Weihnachtsmarkt",
+      "NL": "“December in Moustiers”: overdekte kerstmarkt"
+    },
+    "details": {
+      "FR": "Expo-vente d'art et d'artisanat local (une vingtaine d'artisans) à la Galerie de l'Ancien Presbytère. Entrée libre. Fermé les 24 et 25 décembre.",
+      "EN": "Exhibition and sale of local art and crafts (about twenty artisans) at the Galerie de l'Ancien Presbytère. Free entry. Closed on 24 and 25 December.",
+      "DE": "Verkaufsausstellung mit lokaler Kunst und Handwerk (rund zwanzig Kunsthandwerker) in der Galerie de l'Ancien Presbytère. Freier Eintritt. Am 24. und 25. Dezember geschlossen.",
+      "NL": "Verkoopexpositie van lokale kunst en ambacht (een twintigtal ambachtslieden) in de Galerie de l'Ancien Presbytère. Gratis toegang. Gesloten op 24 en 25 december."
+    },
+    "favorite": false,
+    "rating": 2,
+    "logement": "both",
+    "recurrence": {
+      "freq": "daily",
+      "interval": 1,
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-23"
+    },
+    "img": "https://static.apidae-tourisme.com/filestore/objets-touristiques/images/76/128/42827852-diaporama.png",
+    "url": {
+      "FR": "https://www.moustiers.fr/fiche/decembre-a-moustiers-marche-de-noel-couvert/",
+      "EN": "https://www.moustiers.fr/en/fiche/december-in-moustiers-indoor-christmas-market/",
+      "DE": "https://www.moustiers.fr/de/fiche/dezember-in-moustiers-uberdachter-weihnachtsmarkt/"
+    }
+  },
+  {
+    "id": "rec-decembre-moustiers-2",
+    "cat": "marche",
+    "place": "Moustiers-Sainte-Marie",
+    "time": {
+      "FR": "10h–12h30 et 13h30–17h30",
+      "EN": "10 AM–12:30 PM and 1:30–5:30 PM",
+      "DE": "10:00–12:30 und 13:30–17:30",
+      "NL": "10:00–12:30 en 13:30–17:30"
+    },
+    "title": {
+      "FR": "« Décembre à Moustiers » : marché de Noël couvert",
+      "EN": "“December in Moustiers”: indoor Christmas market",
+      "DE": "„Dezember in Moustiers“: überdachter Weihnachtsmarkt",
+      "NL": "“December in Moustiers”: overdekte kerstmarkt"
+    },
+    "details": {
+      "FR": "Expo-vente d'art et d'artisanat local (une vingtaine d'artisans) à la Galerie de l'Ancien Presbytère. Entrée libre. Fermé les 24 et 25 décembre.",
+      "EN": "Exhibition and sale of local art and crafts (about twenty artisans) at the Galerie de l'Ancien Presbytère. Free entry. Closed on 24 and 25 December.",
+      "DE": "Verkaufsausstellung mit lokaler Kunst und Handwerk (rund zwanzig Kunsthandwerker) in der Galerie de l'Ancien Presbytère. Freier Eintritt. Am 24. und 25. Dezember geschlossen.",
+      "NL": "Verkoopexpositie van lokale kunst en ambacht (een twintigtal ambachtslieden) in de Galerie de l'Ancien Presbytère. Gratis toegang. Gesloten op 24 en 25 december."
+    },
+    "favorite": false,
+    "rating": 2,
+    "logement": "both",
+    "recurrence": {
+      "freq": "daily",
+      "interval": 1,
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-30"
+    },
+    "img": "https://static.apidae-tourisme.com/filestore/objets-touristiques/images/76/128/42827852-diaporama.png",
+    "url": {
+      "FR": "https://www.moustiers.fr/fiche/decembre-a-moustiers-marche-de-noel-couvert/",
+      "EN": "https://www.moustiers.fr/en/fiche/december-in-moustiers-indoor-christmas-market/",
+      "DE": "https://www.moustiers.fr/de/fiche/dezember-in-moustiers-uberdachter-weihnachtsmarkt/"
+    }
+  },
+  {
+    "id": "rec-expo-musee-virtuel-var-salles",
+    "cat": "culture",
+    "place": "Les Salles-sur-Verdon",
+    "time": {
+      "FR": "Mar. 16h–18h, sam. 14h–16h",
+      "EN": "Tue 4–6 PM, Sat 2–4 PM",
+      "DE": "Di. 16–18 Uhr, Sa. 14–16 Uhr",
+      "NL": "Di 16:00–18:00, za 14:00–16:00"
+    },
+    "title": {
+      "FR": "Exposition du musée virtuel du Var",
+      "EN": "Virtual Var Museum exhibition",
+      "DE": "Ausstellung des virtuellen Var-Museums",
+      "NL": "Tentoonstelling van het virtuele museum van de Var"
+    },
+    "details": {
+      "FR": "Exposition gratuite, virtuelle, immersive et interactive autour d'œuvres d'art contemporain, à la médiathèque. À partir de 4 ans.",
+      "EN": "Free virtual, immersive and interactive exhibition of contemporary art at the media library. From age 4.",
+      "DE": "Kostenlose virtuelle, immersive und interaktive Ausstellung zeitgenössischer Kunst in der Mediathek. Ab 4 Jahren.",
+      "NL": "Gratis virtuele, immersieve en interactieve tentoonstelling van hedendaagse kunst in de mediatheek. Vanaf 4 jaar."
+    },
+    "favorite": false,
+    "rating": 2,
+    "logement": "both",
+    "recurrence": {
+      "freq": "weekly",
+      "interval": 1,
+      "startDate": "2026-11-28",
+      "endDate": "2027-01-12",
+      "byDay": [
+        "tue",
+        "sat"
+      ]
+    },
+    "img": "https://www.tourinprovence.fr/synchACVS/ressources/images/APIDAE/maxi/23115_2_1.jpg",
+    "url": "https://www.lacs-gorges-verdon.fr/sortir/agenda/23115-exposition-du-musee-virtuel-du-var.html"
   }
 ]
 };
