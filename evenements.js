@@ -5498,8 +5498,8 @@ window.EVENTS_DATA = {
       "DE": "Verkaufsausstellung mit lokaler Kunst und Handwerk (rund zwanzig Kunsthandwerker) in der Galerie de l'Ancien Presbytère. Freier Eintritt. Am 24. und 25. Dezember geschlossen.",
       "NL": "Verkoopexpositie van lokale kunst en ambacht (een twintigtal ambachtslieden) in de Galerie de l'Ancien Presbytère. Gratis toegang. Gesloten op 24 en 25 december."
     },
-    "favorite": false,
-    "rating": 2,
+    "favorite": true,
+    "rating": 3,
     "logement": "both",
     "recurrence": {
       "freq": "daily",
