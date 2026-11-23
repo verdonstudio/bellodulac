@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recommandations par défaut — Bell'Étoile / Bell'O du Lac</title>
+  <!-- SEO:START (genere par scripts/seo-build.js - ne pas editer a la main) -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- SEO:END -->
+<script src="analytics.js"></script>
+<!-- Sources de donnees : la liste des POI (pois.js) et la configuration actuelle des
+     itineraires (recommandations.js), que cette page permet de modifier. -->
+<script src="pois.js"></script>
+<script src="recommandations.js"></script>
+
+<style>
+  :root{
+    --bg:#f4f5f7; --card:#ffffff; --border:#e2e4e9; --text:#1f2430; --muted:#6b7280;
+    --accent:#2563eb; --accent-dark:#1d4ed8; --ok:#059669; --warn:#b45309; --danger:#dc2626;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg); color:var(--text); line-height:1.45;}
+  .wrap{max-width:960px; margin:0 auto; padding:24px 16px 80px;}
+  h1{font-size:1.4rem; margin:0 0 4px;}
+  .sub{color:var(--muted); margin:0 0 24px; font-size:0.92rem;}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+        padding:18px 20px; margin-bottom:18px;}
+  .card h2{font-size:1rem; margin:0 0 12px;}
+  .help{color:var(--muted); font-size:0.82rem; margin:0 0 12px;}
+  label{display:block; font-size:0.82rem; font-weight:600; margin-bottom:4px; color:#374151;}
+  input[type=text], input[type=date], select{
+    width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px;
+    font-size:0.92rem; background:#fff; color:var(--text); font-family:inherit;}
+  input:focus, select:focus, button:focus-visible{outline:2px solid var(--accent); outline-offset:1px;}
+  .row{display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end;}
+  .row > div{flex:1 1 180px;}
+  .seg{display:inline-flex; border:1px solid var(--border); border-radius:8px; overflow:hidden;}
+  .seg button{border:0; background:#fff; padding:8px 14px; cursor:pointer; font-size:0.9rem; color:var(--text);}
+  .seg button.on{background:var(--accent); color:#fff;}
+  .months{display:flex; flex-wrap:wrap; gap:6px;}
+  .months label{display:inline-flex; align-items:center; gap:5px; font-weight:500; margin:0;
+                padding:5px 9px; border:1px solid var(--border); border-radius:999px; cursor:pointer; font-size:0.85rem;}
+  .months input{margin:0;}
+  .day{border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:10px; background:#fafbfc;}
+  .day-head{display:flex; align-items:center; gap:8px; margin-bottom:8px; font-weight:600; font-size:0.9rem;}
+  .day-head .sp{flex:1;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;}
+  .chip{display:inline-flex; align-items:center; gap:4px; background:#fff; border:1px solid var(--border);
+        border-radius:999px; padding:4px 6px 4px 10px; font-size:0.85rem;}
+  .chip.bad{border-color:var(--danger); color:var(--danger);}
+  .chip .cat{color:var(--muted); font-size:0.75rem;}
+  .ib{border:0; background:transparent; cursor:pointer; padding:2px 5px; border-radius:6px; color:var(--muted); font-size:0.85rem;}
+  .ib:hover{background:#eef0f4; color:var(--text);}
+  .ib:disabled{opacity:.3; cursor:default;}
+  .btn{border:1px solid var(--border); background:#fff; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:0.9rem;}
+  .btn:hover{background:#f3f4f6;}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600;}
+  .btn.primary:hover{background:var(--accent-dark);}
+  .search{position:relative;}
+  .results{position:absolute; z-index:5; left:0; right:0; top:100%; background:#fff; border:1px solid var(--border);
+           border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,.12); max-height:260px; overflow:auto; margin-top:2px;}
+  .results button{display:block; width:100%; text-align:left; border:0; background:#fff; padding:7px 10px; cursor:pointer; font-size:0.88rem;}
+  .results button:hover{background:#eef4ff;}
+  .results .cat{color:var(--muted); font-size:0.75rem;}
+  .preview td{padding:4px 10px 4px 0; vertical-align:top; font-size:0.88rem;}
+  .preview .d{white-space:nowrap; color:var(--muted);}
+  .status{font-size:0.88rem; margin-top:10px; min-height:1.2em;}
+  .status.ok{color:var(--ok);} .status.err{color:var(--danger);} .status.warn{color:var(--warn);}
+  .bar{position:sticky; bottom:0; background:rgba(244,245,247,.96); padding:12px 0; border-top:1px solid var(--border);
+       display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .dirty{color:var(--warn); font-size:0.85rem;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Recommandations par défaut</h1>
+  <p class="sub">Itinéraire de visites proposé quand un lien contient <code>showpois=true</code> (ou <code>showpois=today</code>),
+    pour l'été et pour l'hiver. Les modifications s'enregistrent dans le fichier <code>recommandations.js</code> du dépôt.</p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label>Saison à modifier</label>
+        <div class="seg" id="seg-season">
+          <button type="button" data-v="summer">☀️ Été</button>
+          <button type="button" data-v="winter">❄️ Hiver</button>
+        </div>
+      </div>
+      <div>
+        <label>Logement</label>
+        <div class="seg" id="seg-family">
+          <button type="button" data-v="salles">Bell'O du Lac (Les Salles)</button>
+          <button type="button" data-v="moustiers">Bell'Étoile (Moustiers)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="days-title">Jours</h2>
+    <p class="help">Le premier jour de la liste correspond au 2<sup>e</sup> jour du séjour (le jour d'arrivée n'a jamais de visite).
+      Un séjour plus long que la liste ne reçoit rien au-delà ; un séjour plus court ne reçoit que les premiers jours.</p>
+    <div id="days"></div>
+    <button type="button" class="btn" id="add-day">➕ Ajouter un jour</button>
+  </div>
+
+  <div class="card">
+    <h2>Mois considérés comme « hiver »</h2>
+    <p class="help">La saison est choisie d'après la date d'arrivée du séjour. Le paramètre <code>season=winter</code> ou
+      <code>season=summer</code> dans un lien force l'une ou l'autre.</p>
+    <div class="months" id="months"></div>
+  </div>
+
+  <div class="card">
+    <h2>Aperçu d'un séjour</h2>
+    <div class="row">
+      <div><label for="pv-start">Arrivée</label><input type="date" id="pv-start" value="2026-12-26"></div>
+      <div><label for="pv-end">Départ</label><input type="date" id="pv-end" value="2026-12-30"></div>
+      <div><label for="pv-family">Logement</label>
+        <select id="pv-family"><option value="salles">Bell'O du Lac</option><option value="moustiers">Bell'Étoile</option></select></div>
+    </div>
+    <p class="help" id="pv-season" style="margin-top:12px"></p>
+    <table class="preview" id="pv-table"></table>
+  </div>
+
+  <div class="bar">
+    <button type="button" class="btn primary" id="save">💾 Enregistrer dans recommandations.js</button>
+    <button type="button" class="btn" id="download">⬇️ Télécharger le fichier</button>
+    <button type="button" class="btn" id="reset">↩️ Annuler les modifications</button>
+    <span class="dirty" id="dirty" hidden>Modifications non enregistrées</span>
+  </div>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+(function () {
+  // -------- configuration initiale (depuis recommandations.js, sinon valeurs vides) --------
+  const FAMILIES = { salles: "Bell'O du Lac (Les Salles)", moustiers: "Bell'Étoile (Moustiers)" };
+  const MONTHS = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const POIS = window.POIS || [];
+  const CATS = window.POI_CATEGORIES || {};
+  const byId = new Map(POIS.map(p => [p.id, p]));
+
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function normalize(raw) {
+    const r = raw || {};
+    const byFamily = (o) => ({ salles: clone((o || {}).salles || []), moustiers: clone((o || {}).moustiers || []) });
+    return {
+      winterMonths: Array.isArray(r.winterMonths) ? r.winterMonths.slice() : [11, 12, 1, 2, 3],
+      summer: byFamily(r.summer),
+      winter: byFamily(r.winter)
+    };
+  }
+
+  let cfg = normalize(window.RECOMMENDATIONS);
+  let saved = JSON.stringify(cfg);
+  const ui = { season: 'winter', family: 'salles' };
+  let fileHandle = null;
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const poiName = (id) => { const p = byId.get(id); return p && p.fr && p.fr.name ? p.fr.name : null; };
+  const catLabel = (id) => { const p = byId.get(id); const c = p && CATS[Array.isArray(p.cat) ? p.cat[0] : p.cat]; return c ? ((c.emoji || '') + ' ' + (c.fr || '')).trim() : ''; };
+  const days = () => cfg[ui.season][ui.family];
+
+  function markDirty() {
+    $('dirty').hidden = JSON.stringify(cfg) === saved;
+  }
+
+  // -------- rendu --------
+  function renderSeg() {
+    document.querySelectorAll('#seg-season button').forEach(b => b.classList.toggle('on', b.dataset.v === ui.season));
+    document.querySelectorAll('#seg-family button').forEach(b => b.classList.toggle('on', b.dataset.v === ui.family));
+  }
+
+  function renderDays() {
+    $('days-title').textContent = (ui.season === 'winter' ? '❄️ Hiver' : '☀️ Été') + ' — ' + FAMILIES[ui.family];
+    const list = days();
+    $('days').innerHTML = list.map((day, i) => {
+      const chips = day.map((id, k) => {
+        const name = poiName(id);
+        return `<span class="chip${name ? '' : ' bad'}">
+          <span>${esc(name || id + ' (POI introuvable)')}</span>${name ? `<span class="cat">${esc(catLabel(id))}</span>` : ''}
+          <button type="button" class="ib" data-act="poi-left" data-i="${i}" data-k="${k}" title="Déplacer avant" ${k === 0 ? 'disabled' : ''}>◀</button>
+          <button type="button" class="ib" data-act="poi-right" data-i="${i}" data-k="${k}" title="Déplacer après" ${k === day.length - 1 ? 'disabled' : ''}>▶</button>
+          <button type="button" class="ib" data-act="poi-del" data-i="${i}" data-k="${k}" title="Retirer">✕</button></span>`;
+      }).join('');
+      return `<div class="day" data-i="${i}">
+        <div class="day-head"><span>Jour ${i + 2} du séjour</span><span class="sp"></span>
+          <button type="button" class="ib" data-act="day-up" data-i="${i}" title="Monter" ${i === 0 ? 'disabled' : ''}>▲</button>
+          <button type="button" class="ib" data-act="day-down" data-i="${i}" title="Descendre" ${i === list.length - 1 ? 'disabled' : ''}>▼</button>
+          <button type="button" class="ib" data-act="day-del" data-i="${i}" title="Supprimer ce jour">🗑</button></div>
+        <div class="chips">${chips || '<span class="help" style="margin:0">Aucun POI ce jour-là.</span>'}</div>
+        <div class="search"><input type="text" placeholder="Ajouter un POI (nom ou identifiant)…" data-search="${i}" autocomplete="off">
+          <div class="results" hidden></div></div></div>`;
+    }).join('') || '<p class="help">Aucun jour : aucune visite ne sera proposée.</p>';
+    markDirty();
+    renderPreview();
+  }
+
+  function renderMonths() {
+    $('months').innerHTML = MONTHS.map((m, i) =>
+      `<label><input type="checkbox" data-month="${i + 1}" ${cfg.winterMonths.includes(i + 1) ? 'checked' : ''}> ${m}</label>`).join('');
+  }
+
+  function isWinter(date) { return cfg.winterMonths.includes(date.getMonth() + 1); }
+
+  function renderPreview() {
+    const s = $('pv-start').value, e = $('pv-end').value, fam = $('pv-family').value;
+    if (!s) { $('pv-table').innerHTML = ''; $('pv-season').textContent = ''; return; }
+    const start = new Date(s + 'T00:00:00'), end = e ? new Date(e + 'T00:00:00') : null;
+    const winter = isWinter(start);
+    $('pv-season').textContent = 'Saison appliquée : ' + (winter ? '❄️ hiver' : '☀️ été') + ' (d\'après la date d\'arrivée).';
+    const list = cfg[winter ? 'winter' : 'summer'][fam] || [];
+    const rows = [];
+    for (let i = 0; i < list.length; i++) {
+      const d = new Date(start); d.setDate(d.getDate() + i + 1);
+      if (end && d > end) break;
+      rows.push(`<tr><td class="d">${d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}</td>
+        <td>${list[i].map(id => esc(poiName(id) || id)).join(' · ') || '—'}</td></tr>`);
+    }
+    $('pv-table').innerHTML = rows.join('') || '<tr><td class="help">Aucune visite pour ces dates.</td></tr>';
+  }
+
+  // -------- actions --------
+  $('seg-season').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ui.season = b.dataset.v; renderSeg(); renderDays(); } });
+  $('seg-family').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ui.family = b.dataset.v; renderSeg(); renderDays(); } });
+
+  $('add-day').addEventListener('click', () => { days().push([]); renderDays(); });
+
+  $('days').addEventListener('click', e => {
+    const b = e.target.closest('button[data-act]');
+    if (b) {
+      const i = +b.dataset.i, k = +b.dataset.k, list = days();
+      const swap = (arr, a, c) => { const t = arr[a]; arr[a] = arr[c]; arr[c] = t; };
+      switch (b.dataset.act) {
+        case 'poi-left': swap(list[i], k, k - 1); break;
+        case 'poi-right': swap(list[i], k, k + 1); break;
+        case 'poi-del': list[i].splice(k, 1); break;
+        case 'day-up': swap(list, i, i - 1); break;
+        case 'day-down': swap(list, i, i + 1); break;
+        case 'day-del': list.splice(i, 1); break;
+      }
+      renderDays();
+      return;
+    }
+    const pick = e.target.closest('button[data-add]');
+    if (pick) {
+      const i = +pick.dataset.i;
+      if (!days()[i].includes(pick.dataset.add)) days()[i].push(pick.dataset.add);
+      renderDays();
+    }
+  });
+
+  // recherche de POI (par nom ou identifiant)
+  $('days').addEventListener('input', e => {
+    const inp = e.target.closest('input[data-search]');
+    if (!inp) return;
+    const q = inp.value.trim().toLowerCase();
+    const box = inp.parentNode.querySelector('.results');
+    if (!q) { box.hidden = true; return; }
+    const i = inp.dataset.search;
+    const found = POIS.filter(p => (poiName(p.id) || '').toLowerCase().includes(q) || p.id.toLowerCase().includes(q)).slice(0, 12);
+    box.innerHTML = found.map(p => `<button type="button" data-add="${esc(p.id)}" data-i="${i}">${esc(poiName(p.id) || p.id)}
+      <span class="cat">${esc(catLabel(p.id))} · ${esc(p.id)}</span></button>`).join('') || '<div class="help" style="padding:8px 10px;margin:0">Aucun résultat.</div>';
+    box.hidden = false;
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.search')) document.querySelectorAll('.results').forEach(r => r.hidden = true);
+  });
+
+  $('months').addEventListener('change', e => {
+    const c = e.target.closest('input[data-month]');
+    if (!c) return;
+    const m = +c.dataset.month, set = new Set(cfg.winterMonths);
+    if (c.checked) set.add(m); else set.delete(m);
+    cfg.winterMonths = Array.from(set).sort((a, b) => a - b);
+    markDirty(); renderPreview();
+  });
+  ['pv-start', 'pv-end', 'pv-family'].forEach(id => $(id).addEventListener('change', renderPreview));
+
+  // -------- generation du fichier recommandations.js --------
+  const HEADER = `/* ==========================================================================
+   recommandations.js — Itinéraires de visites par défaut (highlights.html).
+
+   Utilisé par highlights.html pour showpois=true (jour par jour à partir du 2e
+   jour du séjour) et showpois=today (un POI par jour de l'année, en boucle).
+   Ce fichier est généré par la page recommandations.html (bouton « Enregistrer »),
+   mais il peut aussi être édité à la main.
+
+   Structure :
+   - winterMonths : mois (1 = janvier … 12 = décembre) considérés comme « hiver » ;
+     la saison est choisie d'après la date d'arrivée du séjour (edatestart).
+     Le paramètre d'URL season=winter|summer force l'une ou l'autre.
+   - summer / winter : par famille de logement ("moustiers" ou "salles"), une liste de
+     jours ; chaque jour est une liste d'id de POI (voir pois.js). Le premier jour de la
+     liste correspond au 2e jour du séjour (le jour d'arrivée n'a jamais de visite).
+   ========================================================================== */
+`;
+  function toFileText(c) {
+    const fam = (o) => '{\n' + ['moustiers', 'salles'].map(f =>
+      `    ${JSON.stringify(f)}: [` + (o[f].length ? '\n' + o[f].map(d => '      ' + JSON.stringify(d)).join(',\n') + '\n    ' : '') + ']'
+    ).join(',\n') + '\n  }';
+    return HEADER + '\nwindow.RECOMMENDATIONS = {\n' +
+      `  "winterMonths": ${JSON.stringify(c.winterMonths).replace(/,/g, ', ')},\n` +
+      `  "summer": ${fam(c.summer)},\n` +
+      `  "winter": ${fam(c.winter)}\n};\n`;
+  }
+  window.__recoToFileText = toFileText; // utilise par les tests
+
+  function problems() {
+    const bad = [];
+    ['summer', 'winter'].forEach(s => Object.keys(FAMILIES).forEach(f =>
+      cfg[s][f].forEach(day => day.forEach(id => { if (!byId.has(id)) bad.push(id); }))));
+    return Array.from(new Set(bad));
+  }
+
+  function setStatus(msg, cls) { const s = $('status'); s.textContent = msg; s.className = 'status ' + (cls || ''); }
+
+  function download(text) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/javascript' }));
+    a.download = 'recommandations.js';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  $('save').addEventListener('click', async () => {
+    const bad = problems();
+    if (bad.length) { setStatus('POI introuvables (à corriger avant d\'enregistrer) : ' + bad.join(', '), 'err'); return; }
+    const text = toFileText(cfg);
+    if (!window.showOpenFilePicker) {
+      setStatus('Ce navigateur ne permet pas d\'écrire directement dans un fichier (utilisez Chrome ou Edge sur ordinateur). Le fichier va être téléchargé : copiez-le dans le dépôt à la place de recommandations.js.', 'warn');
+      download(text); return;
+    }
+    try {
+      if (!fileHandle) {
+        [fileHandle] = await window.showOpenFilePicker({
+          multiple: false,
+          types: [{ description: 'recommandations.js', accept: { 'text/javascript': ['.js'] } }]
+        });
+        if (fileHandle.name !== 'recommandations.js' &&
+            !confirm('Le fichier choisi s\'appelle « ' + fileHandle.name + ' » et non « recommandations.js ». L\'écraser quand même ?')) {
+          fileHandle = null; setStatus('Enregistrement annulé.', 'warn'); return;
+        }
+      }
+      const w = await fileHandle.createWritable();
+      await w.write(text);
+      await w.close();
+      saved = JSON.stringify(cfg); markDirty();
+      setStatus('Enregistré dans ' + fileHandle.name + '. Il reste à le committer et le pousser avec GitHub Desktop.', 'ok');
+    } catch (err) {
+      if (err && err.name === 'AbortError') { setStatus('Enregistrement annulé.', 'warn'); return; }
+      fileHandle = null;
+      setStatus('Échec de l\'enregistrement : ' + (err && err.message ? err.message : err), 'err');
+    }
+  });
+
+  $('download').addEventListener('click', () => { download(toFileText(cfg)); setStatus('Fichier téléchargé.', 'ok'); });
+
+  $('reset').addEventListener('click', () => {
+    if (JSON.stringify(cfg) !== saved && !confirm('Annuler toutes les modifications non enregistrées ?')) return;
+    cfg = JSON.parse(saved); renderMonths(); renderDays(); setStatus('', '');
+  });
+
+  window.addEventListener('beforeunload', e => { if (JSON.stringify(cfg) !== saved) { e.preventDefault(); e.returnValue = ''; } });
+
+  renderSeg(); renderMonths(); renderDays();
+})();
+</script>
+</body>
+</html>
