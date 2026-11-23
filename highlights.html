@@ -10,6 +10,7 @@
 
 <script src="analytics.js"></script>
 <script src="pois.js"></script>
+<script src="recommandations.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -270,7 +271,7 @@
     // affichee.
     window.EDIT_MODE = new URLSearchParams(window.location.search).get('edit') === '1';
 
-    const state = { lang: 'FR', logement: 'salles', ids: [], visits: [], showEvents: null, showPois: false };
+    const state = { lang: 'FR', logement: 'salles', ids: [], visits: [], showEvents: null, showPois: false, season: null };
 
     // -------- itineraire de visites par defaut (parametre URL showpois=true) --------
     // Facile a modifier a l'avenir : chaque tableau liste, dans l'ordre, l'id de POI (voir
@@ -282,6 +283,47 @@
         moustiers: ['rando-moustiers', 'plage-galetas', 'aiguines-table-orientation', 'topo-lac-basses-gorges-mrkl4060', 'plage-salles', 'plage-chabassole'],
         salles:    ['plage-salles', 'plage-galetas', 'aiguines-table-orientation', 'rando-moustiers', 'topo-lac-basses-gorges-mrkl4060', 'plage-margaridon']
     };
+
+    // -------- itineraire HIVER (showpois=true / today quand la saison est "winter") --------
+    // Les plages (galetas, costebelle...) ne sont pas adaptees en hiver et il y a moins
+    // d'evenements : on propose donc 2 visites par jour (tableau de tableaux : un tableau par
+    // jour, a partir du 2e jour du sejour, meme logique que DEFAULT_POI_ITINERARY).
+    // Saison = "winter" automatiquement si le sejour commence entre le 1er novembre et le
+    // 31 mars (cf. isWinterSeason()), ou forcee par le parametre d'URL season=winter|summer.
+    // Pour showpois=today, la liste est aplatie et parcourue en boucle comme l'itineraire d'ete.
+    const WINTER_POI_ITINERARY = {
+        moustiers: [
+            ['rando-moustiers', 'etoile'],
+            ['rando_sentiertreguier', 'visite-faience'],
+            ['aiguines', 'aiguines-table-orientation'],
+            ['galetas-pont', 'gorges-saintmaurin'],
+            ['esparron-de-verdon-village', 'point-sublime-rougon'],
+            ['salles-panorama', 'rando-salles']
+        ],
+        salles: [
+            ['salles-panorama', 'rando-salles'],
+            ['aiguines', 'aiguines-table-orientation'],
+            ['galetas-pont', 'gorges-saintmaurin'],
+            ['esparron-de-verdon-village', 'point-sublime-rougon'],
+            ['etoile', 'rando-moustiers']
+        ]
+    };
+    // recommandations.js (genere par recommandations.html) remplace les constantes ci-dessus
+    // quand il est present ; elles servent alors de repli.
+    const RECO = window.RECOMMENDATIONS || null;
+    const WINTER_MONTHS = (RECO && Array.isArray(RECO.winterMonths) ? RECO.winterMonths : [11, 12, 1, 2, 3]).map(m => m - 1); // getMonth()
+    function isWinterSeason(refDate) {
+        if (state.season === 'winter') return true;
+        if (state.season === 'summer') return false;
+        return !!refDate && WINTER_MONTHS.includes(refDate.getMonth());
+    }
+    // Liste de jours pour une saison et une famille de logement : [[poiId, ...], ...]
+    function itineraryDays(winter, family) {
+        const fromFile = RECO && RECO[winter ? 'winter' : 'summer'] && RECO[winter ? 'winter' : 'summer'][family];
+        if (Array.isArray(fromFile)) return fromFile.filter(d => Array.isArray(d));
+        if (winter) return WINTER_POI_ITINERARY[family] || [];
+        return (DEFAULT_POI_ITINERARY[family] || []).map(id => [id]);
+    }
 
     const LOGO_DATA = {
         moustiers: { src: "https://bellodulac.netlify.app/images/bell-etoile-logo.png" },
@@ -746,12 +788,13 @@
     // pour le meme point d'interet et la meme date.
     function computeAutoPoiVisits() {
         if (!state.showPois) return [];
-        const itinerary = DEFAULT_POI_ITINERARY[logoFamily(state.logement)] || [];
-        if (!itinerary.length) return [];
+        const family = logoFamily(state.logement);
         const already = new Set(state.visits.map(v => `${v.poiId}__${v.date}`));
 
         if (state.showPois === 'today') {
             const today = startOfToday();
+            const itinerary = itineraryDays(isWinterSeason(today), family).flat();
+            if (!itinerary.length) return [];
             const idx = (dayOfYear(today) - 1) % itinerary.length;
             const poiId = itinerary[idx];
             const iso = toISO(today);
@@ -762,13 +805,17 @@
         if (!state.dateStart) return [];
         const start = parseISO(state.dateStart);
         const end = state.dateEnd ? parseISO(state.dateEnd) : null;
+        // jours de l'itineraire : liste de listes (1 POI par jour en ete, 2 en hiver)
+        const days = itineraryDays(isWinterSeason(start), family);
         const out = [];
-        for (let i = 0; i < itinerary.length; i++) {
+        for (let i = 0; i < days.length; i++) {
             const date = addDays(start, i + 1); // i=0 -> jour 2 (start + 1 jour)
             if (end && date > end) break;
             const iso = toISO(date);
-            if (already.has(`${itinerary[i]}__${iso}`)) continue;
-            out.push({ poiId: itinerary[i], date: iso });
+            days[i].forEach(poiId => {
+                if (already.has(`${poiId}__${iso}`)) return;
+                out.push({ poiId, date: iso });
+            });
         }
         return out;
     }
@@ -892,6 +939,8 @@
         // sejour -- voir computeAutoPoiVisits()).
         const rawShowEvents = (p.get('showevents') || '').trim().toLowerCase();
         state.showEvents = ['all', '3stars', 'today'].includes(rawShowEvents) ? rawShowEvents : null;
+        const rawSeason = (p.get('season') || '').trim().toLowerCase();
+        state.season = ['winter', 'summer'].includes(rawSeason) ? rawSeason : null;
         const rawShowPois = (p.get('showpois') || '').trim().toLowerCase();
         state.showPois = rawShowPois === 'today' ? 'today' : ['true', '1'].includes(rawShowPois);
 

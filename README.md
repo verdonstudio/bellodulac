@@ -135,6 +135,22 @@ const DEFAULT_POI_ITINERARY = {
 };
 ```
 
+### Version hiver (2 visites par jour) et page de configuration
+
+Les itinéraires (été et hiver, par famille de logement, un nombre libre de POI
+par jour) sont dans **`recommandations.js`**, qui remplace les tableaux de
+`highlights.html` (conservés comme valeurs de repli si le fichier manque). On le
+modifie avec la page **`recommandations.html`** (noindex) : choix de la saison et
+du logement, ajout/retrait/déplacement des POI et des jours, mois « hiver »,
+aperçu d'un séjour. Le bouton « Enregistrer » écrit directement dans
+`recommandations.js` du dépôt (Chrome/Edge sur ordinateur : on choisit le fichier
+une fois ; sinon le fichier est téléchargé), puis il reste à committer.
+
+Saison automatique : séjour qui **commence** dans un mois « hiver » (par défaut
+novembre à mars ; pour `showpois=today` : la date du jour). Paramètre facultatif
+`season=winter` ou `season=summer` pour forcer l'un ou l'autre ; les liens
+existants (`showpois=true`) n'ont donc pas à changer.
+
 ### Recommandation du jour (`showpois=today`)
 
 Réutilise le même tableau `DEFAULT_POI_ITINERARY`, mais tourne dessus en
