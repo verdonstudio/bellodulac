@@ -4457,6 +4457,43 @@ window.EVENTS_DATA = {
     "img": "https://static.apidae-tourisme.com/filestore/objets-touristiques/images/118/216/42063990-diaporama.png"
   },
   {
+    "id": "rec-moustiers-visite-vieuxcentre-avril-2027",
+    "cat": "culture",
+    "place": "Moustiers-Sainte-Marie",
+    "time": "10h30–12h00",
+    "title": {
+      "FR": "Visite guidée du vieux centre",
+      "EN": "Guided tour of the old town",
+      "DE": "Geführter Rundgang durch die Altstadt",
+      "NL": "Gegidste wandeling door het oude centrum"
+    },
+    "details": {
+      "FR": "Visite guidée par un guide agréé de l'Office de Tourisme. Mardi et jeudi en avril. Sur réservation uniquement, 8 € par personne (gratuit moins de 16 ans).",
+      "EN": "Guided tour led by a licensed Tourist Office guide. Tuesdays and Thursdays in April. Booking required, €8 per person (free under 16).",
+      "DE": "Führung mit einem zugelassenen Fremdenführer des Fremdenverkehrsamts. Im April dienstags und donnerstags. Nur mit Reservierung, 8 € pro Person (unter 16 Jahren kostenlos).",
+      "NL": "Rondleiding door een erkende gids van het toeristenbureau. In april op dinsdag en donderdag. Alleen op reservering, € 8 per persoon (gratis onder 16 jaar)."
+    },
+    "favorite": true,
+    "rating": 3,
+    "logement": "both",
+    "recurrence": {
+      "freq": "weekly",
+      "interval": 1,
+      "startDate": "2027-04-01",
+      "endDate": "2027-04-30",
+      "byDay": [
+        "tue",
+        "thu"
+      ]
+    },
+    "url": {
+      "FR": "https://www.moustiers.fr/fiche/visites-guidees-du-centre-ancien-pour-les-individuels/",
+      "EN": "https://www.moustiers.fr/en/fiche/individual-guided-tour-of-moustiers-2/",
+      "DE": "https://www.moustiers.fr/de/fiche/individual-guided-tour-of-moustiers/"
+    },
+    "img": "https://static.apidae-tourisme.com/filestore/objets-touristiques/images/118/216/42063990-diaporama.png"
+  },
+  {
     "id": "rec-moustiers-cluedo-mercredi",
     "cat": "sport",
     "place": "Moustiers-Sainte-Marie",
